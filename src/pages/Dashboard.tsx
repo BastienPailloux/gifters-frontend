@@ -18,13 +18,11 @@ const Dashboard: React.FC = () => {
   // État pour le modal de création de cadeau
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
   const [groupMembers, setGroupMembers] = useState<Array<{id: string; name: string; email?: string}>>([]);
-  const [isLoadingMembers, setIsLoadingMembers] = useState(false);
 
   // Fonction pour charger les membres des groupes
   const fetchGroupMembers = useCallback(async () => {
     if (!user) return;
 
-    setIsLoadingMembers(true);
     try {
       const uniqueMembers = new Map<string, {id: string; name: string; email?: string}>();
 
@@ -65,8 +63,6 @@ const Dashboard: React.FC = () => {
       setGroupMembers(Array.from(uniqueMembers.values()));
     } catch (err) {
       console.error('Error fetching group members:', err);
-    } finally {
-      setIsLoadingMembers(false);
     }
   }, [user]);
 
