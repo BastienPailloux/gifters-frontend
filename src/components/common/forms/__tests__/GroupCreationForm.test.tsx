@@ -5,7 +5,6 @@ import { groupService } from '../../../../services/api';
 
 // Déclarer mockKeyHandlers dans le global
 declare global {
-  // eslint-disable-next-line no-var
   var mockKeyHandlers: Record<string, () => void>;
 }
 

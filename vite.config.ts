@@ -16,10 +16,17 @@ export default defineConfig({
   },
   // S'assurer que toutes les routes sont redirigées vers index.html pour le routage côté client
   build: {
-    rollupOptions: {
+    // Vite 8 (Rolldown) : `rollupOptions` / `manualChunks` (forme objet) remplacés par
+    // `rolldownOptions` + `output.codeSplitting.groups`
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            },
+          ],
         },
       },
     },
