@@ -3,7 +3,7 @@
   "description": "Frontend React application for Gifters",
   "website": "",
   "repository": "https://github.com/BastienPailloux/gifters-frontend",
-  "stack": "scalingo-20",
+  "stack": "scalingo-26",
   "buildpacks": [
     {
       "url": "https://github.com/Scalingo/nodejs-buildpack"
