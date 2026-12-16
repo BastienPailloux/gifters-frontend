@@ -1,11 +1,10 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import GroupCreationForm from '../GroupCreationForm';
 import { groupService } from '../../../../services/api';
 
 // Déclarer mockKeyHandlers dans le global
 declare global {
-  // eslint-disable-next-line no-var
   var mockKeyHandlers: Record<string, () => void>;
 }
 
@@ -14,9 +13,9 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => {
       const translations: Record<string, string> = {
-        'sidemenu.createGroup': 'Create Group',
-        'sidemenu.groupNamePlaceholder': 'Enter group name...',
-        'common.error': 'An error occurred',
+        'navigation:sidemenu.createGroup': 'Create Group',
+        'navigation:sidemenu.groupNamePlaceholder': 'Enter group name...',
+        'common:error': 'An error occurred',
       };
       return translations[key] || key;
     },
@@ -87,7 +86,7 @@ describe('GroupCreationForm Component', () => {
       expect(groupService.createGroup).toHaveBeenCalledWith({
         name: 'New Test Group',
         description: ''
-      });
+      }, undefined); // childId non fourni
     });
   });
 
@@ -102,7 +101,9 @@ describe('GroupCreationForm Component', () => {
     fireEvent.change(input, { target: { value: 'Canceled Group' } });
 
     // Appeler directement le gestionnaire Escape stocké
-    global.mockKeyHandlers.Escape();
+    act(() => {
+      global.mockKeyHandlers.Escape();
+    });
 
     // Vérifier que le bouton réapparaît
     expect(screen.getByText('Create Group')).toBeInTheDocument();

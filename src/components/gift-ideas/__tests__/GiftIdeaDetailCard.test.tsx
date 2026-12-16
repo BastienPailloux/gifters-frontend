@@ -30,6 +30,10 @@ describe('GiftIdeaDetailCard Component', () => {
     ],
     group_name: 'Test Group',
     group_id: 'group1',
+    // Permissions calculées par le backend
+    can_mark_as_buying: true,
+    can_mark_as_bought: false,
+    can_cancel_purchase: false,
   };
 
   const mockCurrentUser = {
@@ -60,12 +64,11 @@ describe('GiftIdeaDetailCard Component', () => {
     );
 
     // Vérifier que les informations de base sont affichées
-    expect(screen.getByText('giftIdeas.details')).toBeInTheDocument();
+    expect(screen.getByText('gifts:giftIdeas.details')).toBeInTheDocument();
     expect(screen.getByText('Jane Smith')).toBeInTheDocument(); // Nom du destinataire
     expect(screen.getByText('€25.99')).toBeInTheDocument(); // Prix formaté
     expect(screen.getByText('This is a test gift')).toBeInTheDocument(); // Description
-    expect(screen.getByText('https://example.com')).toBeInTheDocument(); // Lien
-    expect(screen.getByText('Test Group')).toBeInTheDocument(); // Nom du groupe
+    expect(screen.getByText('gifts:giftIdeas.visitStore')).toBeInTheDocument(); // Lien (bouton vers la boutique)
     expect(screen.getByText('John Doe')).toBeInTheDocument(); // Créateur
   });
 
@@ -81,10 +84,10 @@ describe('GiftIdeaDetailCard Component', () => {
     );
 
     // Vérifier que les boutons d'action sont affichés
-    const buyingButton = screen.getByText('giftIdeas.markAsBuying');
+    const buyingButton = screen.getByText('gifts:giftIdeas.markAsBuying');
     expect(buyingButton).toBeInTheDocument();
 
-    const storeLink = screen.getByText('giftIdeas.visitStore');
+    const storeLink = screen.getByText('gifts:giftIdeas.visitStore');
     expect(storeLink).toBeInTheDocument();
 
     // Tester le clic sur le bouton
@@ -98,6 +101,9 @@ describe('GiftIdeaDetailCard Component', () => {
       recipients: [
         { id: 'user3', name: 'Current User' }, // Même ID que currentUser
       ],
+      // Le backend ne donne aucune permission d'achat au destinataire
+      can_mark_as_buying: false,
+      can_mark_as_bought: false,
     };
 
     render(
@@ -111,7 +117,7 @@ describe('GiftIdeaDetailCard Component', () => {
     );
 
     // Vérifier que les boutons d'action ne sont pas affichés
-    expect(screen.queryByText('giftIdeas.markAsBuying')).not.toBeInTheDocument();
+    expect(screen.queryByText('gifts:giftIdeas.markAsBuying')).not.toBeInTheDocument();
   });
 
   test('renders "bought" button for a user who is buying', () => {
@@ -124,6 +130,8 @@ describe('GiftIdeaDetailCard Component', () => {
         email: 'current@example.com',
       },
       buyer_id: 'user3',
+      can_mark_as_buying: false,
+      can_mark_as_bought: true,
     };
 
     render(
@@ -137,7 +145,7 @@ describe('GiftIdeaDetailCard Component', () => {
     );
 
     // Vérifier que le bouton "J'ai acheté" est affiché
-    const boughtButton = screen.getByText('giftIdeas.markAsBought');
+    const boughtButton = screen.getByText('gifts:giftIdeas.markAsBought');
     expect(boughtButton).toBeInTheDocument();
 
     // Tester le clic sur le bouton

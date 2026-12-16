@@ -6,7 +6,7 @@ import { jest } from '@jest/globals';
 import dotenv from 'dotenv';
 
 // Charge les variables d'environnement du fichier .env.test
-dotenv.config({ path: '.env.test' });
+dotenv.config({ path: '.env.test', quiet: true }); // quiet : dotenv >= 17 logue chaque chargement par défaut
 
 global.jest = jest;
 

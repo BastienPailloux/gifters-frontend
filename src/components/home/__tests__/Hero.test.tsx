@@ -18,30 +18,30 @@ describe('Hero Component', () => {
 
     // Vérifier que le titre principal est présent
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('hero.title')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.title')).toBeInTheDocument();
   });
 
   test('renders description correctly', () => {
     renderWithRouter(<Hero />);
 
     // Vérifier que la description est présente
-    expect(screen.getByText('hero.description')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.description')).toBeInTheDocument();
   });
 
   test('renders call-to-action buttons', () => {
     renderWithRouter(<Hero />);
 
     // Vérifier que les boutons CTA sont présents
-    expect(screen.getByText('hero.cta.primary')).toBeInTheDocument();
-    expect(screen.getByText('hero.cta.secondary')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.cta.primary')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.cta.secondary')).toBeInTheDocument();
   });
 
   test('renders testimonials section', () => {
     renderWithRouter(<Hero />);
 
     // Vérifier que la section de témoignages est présente
-    expect(screen.getByText('hero.testimonials.title')).toBeInTheDocument();
-    expect(screen.getByText('hero.testimonials.subtitle')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.testimonials.title')).toBeInTheDocument();
+    expect(screen.getByText('marketing:hero.testimonials.subtitle')).toBeInTheDocument();
   });
 
   test('renders video player', () => {

@@ -27,7 +27,7 @@ const GroupCreationForm: React.FC<GroupCreationFormProps> = ({
 
   // Fonction pour créer un groupe, mémorisée pour éviter des re-render inutiles
   const createGroup = useCallback(() => {
-    const validation = validateGroupName(newGroupName, t);
+    const validation = validateGroupName(newGroupName, (key, options) => t(key, options ?? {}));
 
     if (validation.isValid) {
       setIsCreating(true);
