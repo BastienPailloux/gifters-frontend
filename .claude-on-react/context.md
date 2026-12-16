@@ -5,7 +5,7 @@ This is the frontend of Gifters — a React SPA for managing gift ideas within g
 ## Project Information
 - **React Version**: 19
 - **TypeScript**: Yes (strict)
-- **Build Tool**: Vite 6
+- **Build Tool**: Vite 8 (Rolldown)
 - **Styling**: Tailwind CSS v4 + twMerge
 - **Routing**: react-router-dom v7
 - **HTTP Client**: axios (centralized instance in `src/services/api.ts`)

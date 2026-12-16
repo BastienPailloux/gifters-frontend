@@ -30,7 +30,7 @@ const InlineGroupCreationInput: React.FC<InlineGroupCreationInputProps> = ({
 
   // Fonction pour créer un groupe
   const createGroup = useCallback(() => {
-    const validation = validateGroupName(newGroupName, t);
+    const validation = validateGroupName(newGroupName, (key, options) => t(key, options ?? {}));
 
     if (validation.isValid) {
       setIsSubmitting(true);

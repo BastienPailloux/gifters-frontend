@@ -2,7 +2,7 @@
 
 [![React](https://img.shields.io/badge/React-18.x-blue)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.x-yellow)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.x-yellow)](https://vitejs.dev/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > Gifters is an open-source application that helps you manage your gift ideas and events with friends and family.
@@ -23,7 +23,7 @@
 
 ### Prerequisites
 
-- Node.js (v18 or newer)
+- Node.js 22.x (required by i18next 27 / react-i18next 18 / jest-dom 7)
 - npm or yarn or pnpm
 - Git
 
