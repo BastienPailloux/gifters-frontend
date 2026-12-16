@@ -136,8 +136,9 @@ Process commun aux repos Gifters (détails dans le `CLAUDE.md` racine du monorep
 - Commits conventionnels obligatoires (`feat:`, `fix:`, `chore:`…) : ils pilotent la version et le `CHANGELOG.md`.
 - Livrer : PR `develop → master`, puis merger la PR `chore(master): release X.Y.Z` ouverte par release-please → tag `vX.Y.Z` + GitHub Release + déploiement Scalingo automatique + PR de back-merge `master → develop`.
 - Utiliser *merge commit* (pas de squash) pour la PR `develop → master` et la PR de back-merge.
+- Déploiement par archive via `.github/workflows/deploy.yml` ; redéployer un tag à la main : Actions → *Deploy* → *Run workflow*.
 - Hotfix : `hotfix/*` depuis `master` → PR vers `master`.
-- Secrets requis : `RELEASE_PLEASE_TOKEN`, `SCALINGO_SSH_KEY`.
+- Secrets requis : `RELEASE_PLEASE_TOKEN`, `SCALINGO_API_TOKEN`.
 
 ## 🤝 Contributing
 
