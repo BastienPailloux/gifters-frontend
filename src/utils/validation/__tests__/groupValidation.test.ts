@@ -40,24 +40,24 @@ describe('groupValidation', () => {
 
     it('devrait utiliser la fonction de traduction si fournie', () => {
       const mockT = jest.fn().mockImplementation((key) => {
-        if (key === 'validation.groupName.required') return 'Group name is required';
+        if (key === 'validation:groupName.required') return 'Group name is required';
         return undefined;
       });
 
       const result = validateGroupName('', mockT);
       expect(result.isValid).toBe(false);
       expect(result.errorMessage).toBe('Group name is required');
-      expect(mockT).toHaveBeenCalledWith('validation.groupName.required');
+      expect(mockT).toHaveBeenCalledWith('validation:groupName.required');
     });
 
     it('devrait passer les options à la fonction de traduction', () => {
       const mockT = jest.fn().mockImplementation((key) => {
-        if (key === 'validation.groupName.tooShort') return 'Min length';
+        if (key === 'validation:groupName.tooShort') return 'Min length';
         return undefined;
       });
 
       validateGroupName('a', mockT);
-      expect(mockT).toHaveBeenCalledWith('validation.groupName.tooShort', { min: MIN_GROUP_NAME_LENGTH });
+      expect(mockT).toHaveBeenCalledWith('validation:groupName.tooShort', { min: MIN_GROUP_NAME_LENGTH });
     });
   });
 });

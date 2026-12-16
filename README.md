@@ -128,6 +128,17 @@ frontend/
 - **Jest & Testing Library**: Testing
 - **ESLint & Prettier**: Code quality and formatting
 
+## 🚀 Release
+
+Process commun aux repos Gifters (détails dans le `CLAUDE.md` racine du monorepo) :
+
+- `develop` = intégration, `master` = production, merge uniquement par PR avec CI verte.
+- Commits conventionnels obligatoires (`feat:`, `fix:`, `chore:`…) : ils pilotent la version et le `CHANGELOG.md`.
+- Livrer : PR `develop → master`, puis merger la PR `chore(master): release X.Y.Z` ouverte par release-please → tag `vX.Y.Z` + GitHub Release + déploiement Scalingo automatique + PR de back-merge `master → develop`.
+- Utiliser *merge commit* (pas de squash) pour la PR `develop → master` et la PR de back-merge.
+- Hotfix : `hotfix/*` depuis `master` → PR vers `master`.
+- Secrets requis : `RELEASE_PLEASE_TOKEN`, `SCALINGO_SSH_KEY`.
+
 ## 🤝 Contributing
 
 We welcome contributions to Gifters! Please follow these steps:

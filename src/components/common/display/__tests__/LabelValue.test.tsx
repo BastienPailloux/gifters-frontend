@@ -21,7 +21,9 @@ describe('LabelValue Component', () => {
       />
     );
 
-    expect(screen.getByText('Complex Value')).toBeInTheDocument();
+    // The span's own text nodes ("Complex " + " Value") also normalize to "Complex Value",
+    // so target the label element explicitly.
+    expect(screen.getByText('Complex Value', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByTestId('complex-value')).toBeInTheDocument();
     expect(screen.getByText('HTML')).toBeInTheDocument();
   });
