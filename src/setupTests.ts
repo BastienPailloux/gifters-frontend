@@ -1,4 +1,3 @@
-import { randomUUID as nodeRandomUUID } from 'crypto';
 import '@testing-library/jest-dom';
 
 // Configurer Jest globalement
@@ -46,16 +45,5 @@ Object.defineProperty(global, 'TextDecoder', {
     }
   }
 });
-
-// Polyfill crypto.randomUUID for jsdom environment
-if (typeof crypto === 'undefined' || typeof crypto.randomUUID !== 'function') {
-  Object.defineProperty(global, 'crypto', {
-    value: {
-      ...global.crypto,
-      randomUUID: () => nodeRandomUUID(),
-    },
-    writable: true,
-  });
-}
 
 // Autres configurations de test pourraient être ajoutées ici
